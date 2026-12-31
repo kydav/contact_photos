@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:image/image.dart' as img;
 
@@ -9,9 +10,23 @@ enum ContactsPermissionResult {
 }
 
 class ContactsService {
+  static const _channel = MethodChannel('app.auaha.contactphotos/contacts');
+
+  static bool get _isAndroid => defaultTargetPlatform == TargetPlatform.android;
+
+  /// Android 13 to 15 need read access to save to the right account; other
+  /// versions only write. iOS has a single contacts permission.
+  static Future<PermissionType> _permissionType() async {
+    if (!_isAndroid) return PermissionType.readWrite;
+    final needsRead = await _channel.invokeMethod<bool>('needsReadAccess');
+    return (needsRead ?? false)
+        ? PermissionType.readWrite
+        : PermissionType.write;
+  }
+
   static Future<bool> hasContactsPermission() async {
     final permissionStatus = await FlutterContacts.permissions.check(
-      PermissionType.readWrite,
+      await _permissionType(),
     );
     return permissionStatus == PermissionStatus.granted ||
         permissionStatus == PermissionStatus.limited;
@@ -19,7 +34,7 @@ class ContactsService {
 
   static Future<ContactsPermissionResult> requestContactsPermission() async {
     final permissionStatus = await FlutterContacts.permissions.request(
-      PermissionType.readWrite,
+      await _permissionType(),
     );
     if (permissionStatus == PermissionStatus.granted ||
         permissionStatus == PermissionStatus.limited) {
@@ -39,7 +54,7 @@ class ContactsService {
     bool photoAlreadyAdjusted = false,
   }) async {
     final permissionStatus = await FlutterContacts.permissions.request(
-      PermissionType.readWrite,
+      await _permissionType(),
     );
     if (permissionStatus != PermissionStatus.granted &&
         permissionStatus != PermissionStatus.limited) {
@@ -49,6 +64,16 @@ class ContactsService {
     final optimizedPhotoBytes = photoAlreadyAdjusted
         ? photoBytes
         : _optimizePhotoForContactBubble(photoBytes);
+
+    if (_isAndroid) {
+      await _channel.invokeMethod<void>('create', {
+        'name': companyName,
+        'phone': phoneNumber,
+        'url': url,
+        'photo': optimizedPhotoBytes,
+      });
+      return;
+    }
 
     final contact = Contact(
       name: Name(first: companyName),

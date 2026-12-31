@@ -99,7 +99,7 @@ class IntroCarouselScreen extends HookWidget {
                       IntroSlide(
                         title: 'Contacts Access',
                         body:
-                            'We need read and write access to your contacts to create a new contact with the company name, phone number, and selected logo.\n\nYour contacts never leave your device. Company searches may be sent to Google Gemini AI to identify matching businesses.',
+                            'We need access to your contacts to create a new contact with the company name, phone number, and selected logo.\n\nYour contacts never leave your device. Company searches may be sent to Google Gemini AI to identify matching businesses.',
                         icon: Icons.contacts_rounded,
                       ),
                     ],
