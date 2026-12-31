@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
+
 import 'package:contact_photos/models/company_image_option.dart';
 import 'package:contact_photos/models/company_search_result.dart';
 import 'package:contact_photos/screens/contact_creation_page/update_name_dialog.dart';
@@ -9,13 +10,13 @@ import 'package:contact_photos/services/analytics_service.dart';
 import 'package:contact_photos/services/contacts_service.dart';
 import 'package:contact_photos/services/preferences_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_cropper/image_cropper.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef ContactCreatedCallback = void Function();
 
@@ -498,6 +499,7 @@ class ContactCreationPage extends HookWidget {
         ),
         const SizedBox(height: 10),
         GlassButton.custom(
+          height: 56,
           enabled: !isSaving.value,
           onTap: () => unawaited(createContact()),
           shape: const LiquidRoundedRectangle(borderRadius: 40),
@@ -517,6 +519,7 @@ class ContactCreationPage extends HookWidget {
           ),
           const SizedBox(height: 8),
           GlassButton.custom(
+            height: 56,
             shape: const LiquidRoundedRectangle(borderRadius: 40),
             onTap: () => unawaited(FlutterContacts.permissions.openSettings()),
             child: const Text('Open Settings'),

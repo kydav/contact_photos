@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:contact_photos/helpers/image_logo_helpers.dart';
 import 'package:contact_photos/models/company_image_option.dart';
 import 'package:contact_photos/services/analytics_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchHelpers {
   bool _shouldExcludePlatformLogos(String companyName) {

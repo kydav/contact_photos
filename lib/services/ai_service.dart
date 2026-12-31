@@ -1,7 +1,7 @@
 import 'package:contact_photos/extensions/string_extensions.dart';
 import 'package:contact_photos/models/company_search_result.dart';
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AiService {
   static Future<List<CompanySearchResult>> queryCompaniesFromGemini(

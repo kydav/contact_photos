@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef FinishFlowCallback = void Function();
 
@@ -31,6 +31,7 @@ class ContactCreationCompletePage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         GlassButton.custom(
+          height: 56,
           shape: const LiquidRoundedRectangle(
             borderRadius: 40,
           ),

@@ -7,11 +7,13 @@ import 'package:contact_photos/services/purchase_service.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/cupertino.dart' // ignore: deprecated_member_use
+    as legacy show DefaultCupertinoLocalizations;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_setup.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runZonedGuarded(
@@ -108,6 +110,9 @@ class MyApp extends HookWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
+        dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
+        bottomSheetTheme:
+            const BottomSheetThemeData(modalBarrierColor: Colors.black54),
         appBarTheme: const AppBarTheme(
           systemOverlayStyle: SystemUiOverlayStyle.dark,
         ),
@@ -116,10 +121,18 @@ class MyApp extends HookWidget {
         colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.deepPurpleAccent, brightness: Brightness.dark),
         useMaterial3: true,
+        dialogTheme: const DialogThemeData(barrierColor: Colors.black54),
+        bottomSheetTheme:
+            const BottomSheetThemeData(modalBarrierColor: Colors.black54),
         appBarTheme: const AppBarTheme(
           systemOverlayStyle: SystemUiOverlayStyle.light,
         ),
       ),
+      // liquid_glass_widgets' text fields still use Flutter's old built-in
+      // Cupertino library, whose cut/copy/paste menu needs its own strings.
+      localizationsDelegates: const [
+        legacy.DefaultCupertinoLocalizations.delegate,
+      ],
       home: home,
     );
   }

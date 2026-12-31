@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/widgets/containers/glass_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 class IntroSlide extends StatelessWidget {
   const IntroSlide({
