@@ -137,16 +137,28 @@ class CompanyImageQueryWidget extends HookWidget {
                           ),
                           itemBuilder: (context, index) {
                             final imageOption = imageOptions.value[index];
+                            void selectImage() {
+                              unawaited(AnalyticsService.imagePageSelectedImage(
+                                  imageUrl: imageOption.url));
+                              onImageSelected(imageOption);
+                            }
+
                             return GlassCard(
                               child: Padding(
                                 padding: const EdgeInsets.all(8),
                                 child: Column(
                                   children: [
                                     Expanded(
-                                      child: Image.memory(
-                                        imageOption.bytes,
-                                        fit: BoxFit.contain,
-                                        width: double.infinity,
+                                      child: GestureDetector(
+                                        behavior: HitTestBehavior.opaque,
+                                        onTap: isLoading.value
+                                            ? null
+                                            : selectImage,
+                                        child: Image.memory(
+                                          imageOption.bytes,
+                                          fit: BoxFit.contain,
+                                          width: double.infinity,
+                                        ),
                                       ),
                                     ),
                                     if (imageOption.isFromLogoKit) ...[
@@ -191,12 +203,7 @@ class CompanyImageQueryWidget extends HookWidget {
                                             alpha: 0.1,
                                           ),
                                         ),
-                                        onTap: () {
-                                          unawaited(AnalyticsService
-                                              .imagePageSelectedImage(
-                                                  imageUrl: imageOption.url));
-                                          onImageSelected(imageOption);
-                                        },
+                                        onTap: selectImage,
                                       ),
                                     ),
                                   ],

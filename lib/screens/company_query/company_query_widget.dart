@@ -6,6 +6,7 @@ import 'package:contact_photos/screens/company_query/edit_company_name_dialog.da
 import 'package:contact_photos/screens/company_query/manual_company_dialog.dart';
 import 'package:contact_photos/services/analytics_service.dart';
 import 'package:contact_photos/services/hybrid_company_search_service.dart';
+import 'package:contact_photos/ui/app_text_field.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,12 +65,14 @@ class CompanyQueryWidget extends HookWidget {
           ),
           Row(children: [
             Expanded(
-              child: GlassSearchBar(
+              child: AppTextField(
                 controller: queryController,
+                placeholder: 'Search',
+                prefixIcon: Icons.search,
+                keyboardType: TextInputType.text,
+                textInputAction: TextInputAction.search,
                 autofocus: true,
                 onSubmitted: (_) => searchCompanies(),
-                searchIconColor: Theme.of(context).colorScheme.onSurface,
-                cancelButtonColor: Theme.of(context).colorScheme.onSurface,
                 textStyle:
                     TextStyle(color: Theme.of(context).colorScheme.onSurface),
                 placeholderStyle:
@@ -102,16 +105,27 @@ class CompanyQueryWidget extends HookWidget {
                   separatorBuilder: (_, __) => const SizedBox(height: 6),
                   itemBuilder: (context, index) {
                     final company = companies.value[index];
+                    void selectCompany() {
+                      unawaited(
+                        AnalyticsService.searchPageSelectedCompanyResult(
+                          name: company.name,
+                          url: company.websiteUrl,
+                        ),
+                      );
+                      onCompanySelected(company);
+                    }
+
                     return GlassCard(
                       shape: const LiquidRoundedRectangle(borderRadius: 20),
                       child: ListTile(
+                        onTap: selectCompany,
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 1, vertical: 2),
                         title: Text(company.name),
                         subtitle: Text(company.websiteUrl),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
-                          spacing: 5,
+                          spacing: 10,
                           children: [
                             GlassButton(
                               icon: Icon(Icons.edit,
@@ -163,16 +177,7 @@ class CompanyQueryWidget extends HookWidget {
                                 lightAngle: 0.75 * math.pi,
                                 glassColor: Colors.blue.withValues(alpha: 0.1),
                               ),
-                              onTap: () {
-                                unawaited(
-                                  AnalyticsService
-                                      .searchPageSelectedCompanyResult(
-                                    name: company.name,
-                                    url: company.websiteUrl,
-                                  ),
-                                );
-                                onCompanySelected(company);
-                              },
+                              onTap: selectCompany,
                             ),
                           ],
                         ),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:contact_photos/extensions/string_extensions.dart';
 import 'package:contact_photos/models/company_search_result.dart';
+import 'package:contact_photos/ui/app_text_field.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,11 +44,10 @@ class ManualCompanyDialog extends HookWidget {
               ),
             ),
             const SizedBox(height: 8),
-            GlassTextField(
+            AppTextField(
               controller: urlController,
               keyboardType: TextInputType.url,
               textInputAction: TextInputAction.done,
-              shape: const LiquidRoundedRectangle(borderRadius: 40),
               textStyle: TextStyle(
                 color: Theme.of(context).colorScheme.onSurface,
               ),

@@ -1,3 +1,4 @@
+import 'package:contact_photos/ui/app_text_field.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +28,7 @@ class UpdateNameDialog extends HookWidget {
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
-          GlassTextField(
+          AppTextField(
             controller: nameController,
             textInputAction: TextInputAction.done,
             placeholder: 'Enter contact name',

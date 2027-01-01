@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:contact_photos/extensions/string_extensions.dart';
 import 'package:contact_photos/models/company_search_result.dart';
+import 'package:contact_photos/ui/app_text_field.dart';
 import 'package:flutter/cupertino.dart' // ignore: deprecated_member_use
     as legacy show CupertinoTheme, CupertinoThemeData;
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -40,12 +41,17 @@ class EditCompanyNameDialog extends HookWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 10,
             children: [
-              GlassTextField(
+              AppTextField(
                 controller: editController,
                 placeholder: 'Company Name',
+                textStyle: const TextStyle(color: Colors.white),
               ),
-              GlassTextField(
-                  controller: urlController, placeholder: 'Website URL'),
+              AppTextField(
+                controller: urlController,
+                placeholder: 'Website URL',
+                keyboardType: TextInputType.url,
+                textStyle: const TextStyle(color: Colors.white),
+              ),
             ],
           ),
           actions: [

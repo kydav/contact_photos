@@ -61,8 +61,8 @@ class HomePage extends HookWidget {
         backgroundColor: Colors.transparent,
         appBar: AppBar(
             backgroundColor: Colors.transparent,
-            leadingWidth: showLeading.value ? 40 : null,
-            toolbarHeight: 40,
+            leadingWidth: showLeading.value ? 48 : null,
+            toolbarHeight: 48,
             title: switch (currentPageIndex.value) {
               0 => const Text('Search Companies'),
               1 => const Text('Select Image'),

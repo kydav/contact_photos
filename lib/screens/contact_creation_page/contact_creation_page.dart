@@ -9,6 +9,7 @@ import 'package:contact_photos/screens/paywall/paywall_screen.dart';
 import 'package:contact_photos/services/analytics_service.dart';
 import 'package:contact_photos/services/contacts_service.dart';
 import 'package:contact_photos/services/preferences_service.dart';
+import 'package:contact_photos/ui/app_text_field.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
@@ -486,7 +487,7 @@ class ContactCreationPage extends HookWidget {
           ),
         ],
         const SizedBox(height: 4),
-        GlassTextField(
+        AppTextField(
           controller: phoneController,
           keyboardType: TextInputType.phone,
           placeholder: 'Enter phone number',
