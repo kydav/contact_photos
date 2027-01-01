@@ -28,6 +28,12 @@ void main() {
       );
       await Firebase.initializeApp();
 
+      // Only release builds report to Crashlytics, so development runs don't
+      // show up as crashes.
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+        kReleaseMode,
+      );
+
       // App Check: Firebase rejects AI Logic (Gemini) requests without a
       // valid token from Nov 2, 2026. App Attest on iOS (15.0+, so no
       // DeviceCheck fallback needed) and Play Integrity on Android; the debug
