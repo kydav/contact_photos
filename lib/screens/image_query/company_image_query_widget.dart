@@ -6,9 +6,9 @@ import 'package:contact_photos/models/company_image_option.dart';
 import 'package:contact_photos/screens/image_query/image_query_card.dart';
 import 'package:contact_photos/screens/image_query/manual_image_dialog.dart';
 import 'package:contact_photos/services/analytics_service.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 typedef CompanyImageSelectedCallback = void Function(CompanyImageOption image);
@@ -211,6 +211,7 @@ class CompanyImageQueryWidget extends HookWidget {
                             right: 10,
                             bottom: 20,
                             child: GlassButton.custom(
+                              height: 56,
                               onTap: openManualImageUploadSheet,
                               shape: const LiquidRoundedRectangle(
                                 borderRadius: 40,

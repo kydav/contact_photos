@@ -3,9 +3,9 @@ import 'dart:math' as math;
 
 import 'package:contact_photos/services/analytics_service.dart';
 import 'package:contact_photos/services/purchase_service.dart';
-import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PaywallScreen extends StatefulWidget {
   const PaywallScreen({super.key});

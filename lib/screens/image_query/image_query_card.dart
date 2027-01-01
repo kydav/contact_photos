@@ -1,7 +1,7 @@
 import 'package:contact_photos/helpers/search_helpers.dart';
 import 'package:contact_photos/models/company_image_option.dart';
-import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImageQueryCard extends StatelessWidget {
   const ImageQueryCard(
@@ -87,6 +87,7 @@ class ImageQueryCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: GlassButton.custom(
+                  height: 56,
                   enabled: !isLoading.value,
                   onTap: () => SearchHelpers().searchLogosWorldImages(
                     companyName,
@@ -108,6 +109,7 @@ class ImageQueryCard extends StatelessWidget {
             if (hasSearchedLogosWorld.value && !hasSearchedSocial.value) ...[
               const SizedBox(height: 14),
               GlassButton.custom(
+                height: 56,
                 enabled: !isLoading.value,
                 onTap: () => SearchHelpers().searchSocialImages(
                   companyName,
